@@ -158,7 +158,7 @@ SENSORS = [
     Sensor('${receptor}_ap_point_error_tiltmeter_enabled'),
     Sensor('${receptor}_ap_tilt_corr_azim'),
     Sensor('${receptor}_ap_tilt_corr_elev'),
-    Sensor('${receptor}_${receiver}_serial_number', immutable=True),
+    Sensor('${receptor}_${receiver}_serial_number', immutable=True, ignore_missing=True),
     Sensor('${receptor}_spfc_serialNumbers_${mke_band}', immutable=True, ignore_missing=True),
     Sensor('${receptor}_data_suspect'),
     Sensor('${receptor}_ap_version_list', immutable=True),
