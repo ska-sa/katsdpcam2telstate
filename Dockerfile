@@ -1,19 +1,21 @@
-ARG KATSDPDOCKERBASE_REGISTRY=quay.io/ska-sa
+ARG KATSDPDOCKERBASE_REGISTRY=harbor.sdp.kat.ac.za/dpp
 
-FROM $KATSDPDOCKERBASE_REGISTRY/docker-base-build as build
+FROM $KATSDPDOCKERBASE_REGISTRY/docker-base-build AS build
 LABEL maintainer="sdpdev+katsdpcam2telstate@ska.ac.za"
 
-# Enable Python 3 venv
-ENV PATH="$PATH_PYTHON3" VIRTUAL_ENV="$VIRTUAL_ENV_PYTHON3"
+
 
 # Install dependencies
-COPY requirements.txt /tmp/install/requirements.txt
-RUN install_pinned.py -r /tmp/install/requirements.txt
+COPY --chown=kat:kat requirements.txt /tmp/install/requirements.txt
+RUN uv pip install --no-deps -r /tmp/install/requirements.txt && \
+    uv pip check
 
 # Install current package
 COPY --chown=kat:kat . /tmp/install/katsdpcam2telstate
 WORKDIR /tmp/install/katsdpcam2telstate
-RUN python ./setup.py clean && pip install --no-deps . && pip check
+
+RUN uv pip install --no-deps . && \
+    uv pip check
 
 ########################################################################
 
